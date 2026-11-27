@@ -120,8 +120,8 @@
           "sku": "LSH-SIG-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-velvet-rose",
@@ -189,8 +189,8 @@
           "sku": "LSH-VR-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-amber-silk",
@@ -258,8 +258,8 @@
           "sku": "LSH-AS-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-ivory-oud",
@@ -273,9 +273,9 @@
       "description": "An understated, milky interpretation of precious oud smoothed by powdery Florentine orris butter, roasted tonka bean, and smoked ivory rose.",
       "ritual": "Wear solo for serene sophistication or layer beneath Fleur Blanche Mist to brighten the woody base.",
       "ingredients": "Alcohol Denat., Parfum (Fragrance), Aqua (Water), Iris Pallida Root Extract, Dipteryx Odorata Seed Extract, Coumarin, Linalool.",
-      "image": "/images/real-fleur-mist-shadows.jpg",
+      "image": "/images/ivory-oud-reserve.svg",
       "gallery": [
-        "/images/real-fleur-mist-shadows.jpg",
+        "/images/ivory-oud-reserve.svg",
         "/images/real-amber-faceted.jpg"
       ],
       "rating": 4.8,
@@ -319,8 +319,8 @@
           "sku": "LSH-IO-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-fleur-blanche",
@@ -334,10 +334,10 @@
       "description": "Airy as morning linen, Fleur Blanche bathes skin in sun-warmed orange blossom, crisp pear nectar, and weightless ambrette seed.",
       "ritual": "Refresh anytime throughout the day across skin, linens, or post-shower dampness.",
       "ingredients": "Alcohol Denat., Aqua (Water), Parfum (Fragrance), Citrus Aurantium Amara Flower Water, Glycerin, Linalool, Geraniol.",
-      "image": "/images/real-hair-mist-silk.jpg",
+      "image": "/images/fleur-blanche-mist.svg",
       "gallery": [
-        "/images/real-hair-mist-silk.jpg",
-        "/images/real-fleur-mist-shadows.jpg"
+        "/images/fleur-blanche-mist.svg",
+        "/images/real-velvet-ribbed.jpg"
       ],
       "rating": 4.7,
       "reviewCount": 112,
@@ -380,8 +380,8 @@
           "sku": "LSH-FB-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-discovery-coffret",
@@ -435,8 +435,8 @@
           "sku": "LSH-COF-04"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-rosewater-cream",
@@ -481,8 +481,8 @@
           "sku": "LSH-RC-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-radiance-serum",
@@ -526,8 +526,8 @@
           "sku": "LSH-RS-50"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-silk-hair-mist",
@@ -542,7 +542,8 @@
       "image": "/images/real-hair-mist-silk.jpg",
       "gallery": [
         "/images/real-hair-mist-silk.jpg",
-        "/images/real-fleur-mist-shadows.jpg"
+        "/images/real-fleur-mist-shadows.jpg",
+        "/images/banner-haircare-silk.jpg"
       ],
       "rating": 4.9,
       "reviewCount": 143,
@@ -571,8 +572,8 @@
           "sku": "LSH-HM-100"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-nectar-body-lotion",
@@ -617,8 +618,8 @@
           "sku": "LSH-BL-400"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     },
     {
       "id": "prod-satin-lip-veil",
@@ -669,8 +670,8 @@
           "sku": "LSH-MK-03"
         }
       ],
-      "createdAt": "2026-11-27T00:47:16.326Z",
-      "updatedAt": "2026-11-27T00:47:16.326Z"
+      "createdAt": "2026-11-27T01:51:21.088Z",
+      "updatedAt": "2026-11-27T01:51:21.088Z"
     }
   ],
   "orders": [
@@ -717,7 +718,7 @@
       "paymentMethod": "Credit Card (•••• 4242)",
       "giftNote": "Happy Anniversary — with all my love.",
       "status": "Delivered",
-      "createdAt": "2026-11-23T00:47:16.326Z"
+      "createdAt": "2026-11-23T01:51:21.088Z"
     },
     {
       "id": "ord-1002",
@@ -753,7 +754,7 @@
       "total": 157.46,
       "paymentMethod": "Apple Pay",
       "status": "Shipped",
-      "createdAt": "2026-11-25T12:47:16.326Z"
+      "createdAt": "2026-11-25T13:51:21.088Z"
     },
     {
       "id": "ord-1003",
@@ -797,7 +798,7 @@
       "total": 147.92,
       "paymentMethod": "Credit Card (•••• 8819)",
       "status": "Processing",
-      "createdAt": "2026-11-26T19:47:16.326Z"
+      "createdAt": "2026-11-26T20:51:21.088Z"
     }
   ],
   "feedback": [],

@@ -351,8 +351,8 @@ export const initialProducts = [
       'Hold 20 cm away and mist across dry lengths and ends, or spritz onto a boar-bristle brush before combing.',
     ingredients:
       'Aqua, Camellia Japonica Seed Oil, Hydrolyzed Silk Protein, Panthenol, Parfum (Fragrance), Polyglyceryl-4 Caprate.',
-    image: '/images/fleur-blanche-mist.svg',
-    gallery: ['/images/fleur-blanche-mist.svg', '/images/real-velvet-ribbed.jpg'],
+    image: '/images/real-hair-mist-silk.jpg',
+    gallery: ['/images/real-hair-mist-silk.jpg', '/images/real-fleur-mist-shadows.jpg', '/images/banner-haircare-silk.jpg'],
     rating: 4.9,
     reviewCount: 143,
     featured: true,

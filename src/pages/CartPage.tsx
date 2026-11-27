@@ -74,11 +74,11 @@ export function CartPage() {
           </div>
         </div>
       ) : (
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Bag Items */}
-          <div className="space-y-4 lg:col-span-8">
-            <div className="flex items-center gap-3 rounded-2xl border border-[#DFCBB9] bg-[#F5ECE3] px-5 py-3.5 text-xs text-[#3A2618]">
-              <Gift className="h-4 w-4 text-[#9C6F44]" />
+          <div className="min-w-0 space-y-4 lg:col-span-8">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#DFCBB9] bg-[#F5ECE3] px-4 py-3.5 text-xs text-[#3A2618] sm:px-5">
+              <Gift className="h-4 w-4 shrink-0 text-[#9C6F44]" />
               {cartSubtotal >= FREE_SHIPPING_THRESHOLD ? (
                 <span>
                   Complimentary Atelier Gift Wrapping, Free Shipping &amp; 2 Fragrance Vials
@@ -92,7 +92,7 @@ export function CartPage() {
               )}
             </div>
 
-            <div className="divide-y divide-[#E6D7C8] rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] px-6">
+            <div className="divide-y divide-[#E6D7C8] rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] px-4 sm:px-6">
               {cart.map((item) => (
                 <div
                   key={`${item.productId}-${item.variantId}`}
@@ -163,8 +163,8 @@ export function CartPage() {
           </div>
 
           {/* Summary Sidebar */}
-          <div className="lg:col-span-4">
-            <div className="sticky top-24 rounded-3xl border border-[#DFCBB9] bg-[#F5ECE3] p-6">
+          <div className="min-w-0 lg:col-span-4">
+            <div className="sticky top-24 rounded-3xl border border-[#DFCBB9] bg-[#F5ECE3] p-4 sm:p-6">
               <h2 className="font-display text-2xl font-medium text-[#3A2618]">Order Summary</h2>
 
               <form onSubmit={handlePromo} className="mt-4 flex gap-2">
@@ -173,11 +173,11 @@ export function CartPage() {
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value)}
                   placeholder="Promo code (LISHE10)"
-                  className="flex-1 rounded-full border border-[#D8C1AE] bg-[#FBF7F3] px-4 py-2 text-xs text-[#3A2618] focus:border-[#3A2618] focus:outline-none"
+                  className="min-w-0 flex-1 rounded-full border border-[#D8C1AE] bg-[#FBF7F3] px-3.5 py-2 text-xs text-[#3A2618] focus:border-[#3A2618] focus:outline-none sm:px-4"
                 />
                 <button
                   type="submit"
-                  className="rounded-full border border-[#3A2618] px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#3A2618] hover:text-[#FBF7F3]"
+                  className="shrink-0 rounded-full border border-[#3A2618] px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#3A2618] hover:text-[#FBF7F3]"
                 >
                   Apply
                 </button>

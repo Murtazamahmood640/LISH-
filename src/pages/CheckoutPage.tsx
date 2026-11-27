@@ -241,13 +241,13 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex items-center justify-between border-b border-[#E5D5C4] pb-5">
+    <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5D5C4] pb-5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A6A52]">
             LISHÉ Atelier Checkout
           </p>
-          <h1 className="mt-1 font-display text-4xl font-medium text-[#3A2618]">
+          <h1 className="mt-1 font-display text-3xl font-medium text-[#3A2618] sm:text-4xl">
             Complete Your Order
           </h1>
         </div>
@@ -256,11 +256,11 @@ export function CheckoutPage() {
         </span>
       </div>
 
-      <form onSubmit={handlePlaceOrder} className="grid gap-10 lg:grid-cols-12">
+      <form onSubmit={handlePlaceOrder} className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Form Steps */}
-        <div className="space-y-8 lg:col-span-7">
+        <div className="min-w-0 space-y-6 lg:col-span-7 lg:space-y-8">
           {/* 1. Contact & Shipping */}
-          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-4 sm:p-8">
             <h2 className="font-display text-2xl font-medium text-[#3A2618]">
               1. Client &amp; Shipping Details
             </h2>
@@ -341,7 +341,7 @@ export function CheckoutPage() {
                   className="w-full rounded-xl border border-[#DECAB7] bg-[#FBF7F3] px-4 py-2.5 text-sm text-[#3A2618] focus:border-[#3A2618] focus:outline-none"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-[#5B402D]">
                     State / Region *
@@ -385,7 +385,7 @@ export function CheckoutPage() {
           </section>
 
           {/* 2. Delivery Method & Gift Note */}
-          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-4 sm:p-8">
             <h2 className="flex items-center gap-2 font-display text-2xl font-medium text-[#3A2618]">
               <Truck className="h-5 w-5 text-[#9C6F44]" />
               2. Delivery &amp; Atelier Wrapping
@@ -396,7 +396,7 @@ export function CheckoutPage() {
                 return (
                   <label
                     key={key}
-                    className={`flex cursor-pointer items-center justify-between rounded-2xl border p-4 transition-colors ${
+                    className={`flex cursor-pointer flex-col gap-1.5 rounded-2xl border p-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-4 ${
                       shippingOption === key
                         ? 'border-[#3A2618] bg-[#F5ECE3]'
                         : 'border-[#DECAB7] bg-[#FBF7F3]'
@@ -408,11 +408,11 @@ export function CheckoutPage() {
                         name="shipping"
                         checked={shippingOption === key}
                         onChange={() => setShippingOption(key)}
-                        className="accent-[#3A2618]"
+                        className="shrink-0 accent-[#3A2618]"
                       />
                       <span className="text-sm font-medium text-[#3A2618]">{opt.label}</span>
                     </div>
-                    <span className="text-sm font-semibold text-[#3A2618]">
+                    <span className="pl-6 text-sm font-semibold text-[#3A2618] sm:pl-0">
                       {opt.cost === 0 ? 'Complimentary' : formatPrice(opt.cost)}
                     </span>
                   </label>
@@ -436,7 +436,7 @@ export function CheckoutPage() {
           </section>
 
           {/* 3. Payment Method */}
-          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E6D7C8] bg-[#FDF9F5] p-4 sm:p-8">
             <h2 className="flex items-center gap-2 font-display text-2xl font-medium text-[#3A2618]">
               <CreditCard className="h-5 w-5 text-[#9C6F44]" />
               3. Payment Selection
@@ -505,8 +505,8 @@ export function CheckoutPage() {
         </div>
 
         {/* Right Sticky Order Summary */}
-        <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-3xl border border-[#DFCBB9] bg-[#F5ECE3] p-6 sm:p-7">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="sticky top-24 rounded-3xl border border-[#DFCBB9] bg-[#F5ECE3] p-4 sm:p-7">
             <h2 className="font-display text-2xl font-medium text-[#3A2618]">
               Your Selection ({cart.reduce((s, i) => s + i.quantity, 0)})
             </h2>
@@ -548,12 +548,12 @@ export function CheckoutPage() {
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value)}
                 placeholder="Promo code (LISHE10)"
-                className="flex-1 rounded-full border border-[#D8C1AE] bg-[#FBF7F3] px-4 py-2 text-xs text-[#3A2618] focus:border-[#3A2618] focus:outline-none"
+                className="min-w-0 flex-1 rounded-full border border-[#D8C1AE] bg-[#FBF7F3] px-3.5 py-2 text-xs text-[#3A2618] focus:border-[#3A2618] focus:outline-none sm:px-4"
               />
               <button
                 type="button"
                 onClick={handleApplyPromo}
-                className="rounded-full border border-[#3A2618] px-4 py-2 text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#3A2618] hover:text-[#FBF7F3]"
+                className="shrink-0 rounded-full border border-[#3A2618] px-4 py-2 text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#3A2618] hover:text-[#FBF7F3]"
               >
                 Apply
               </button>
@@ -589,7 +589,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 w-full rounded-full bg-[#3A2618] py-4 text-xs font-semibold tracking-[0.18em] text-[#FBF7F3] uppercase shadow-md transition-colors hover:bg-[#513726] disabled:opacity-60"
+              className="btn-lishe-primary mt-6 w-full rounded-full py-4 text-xs font-semibold tracking-[0.18em] uppercase disabled:opacity-60"
             >
               {submitting ? 'Confirming Order...' : `Place Order • ${formatPrice(total)}`}
             </button>

@@ -155,20 +155,26 @@ export function CategoryPage() {
           </>
         ) : (
           /* Clean Split Studio Portrait Composition (Skincare, Bodycare, Makeup — full bottle/lipstick never cropped) */
-          <div
-            aria-hidden="true"
-            style={{ transform: `translate3d(0, ${heroParallax * 0.5}px, 0)` }}
-            className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-end pr-4 transition-transform duration-150 ease-out sm:pr-12 lg:w-[56%] lg:pr-16"
-          >
-            <div className="relative h-[370px] w-full max-w-[480px] overflow-hidden rounded-[2rem] border border-[#E2CBB7] bg-[#EAD6C5] shadow-[0_28px_60px_-20px_rgba(58,36,23,0.28)] sm:h-[400px]">
-              <img
-                src={heroImageSrc}
-                alt={activeCategory?.name || 'LISHÉ Studio'}
-                className="h-full w-full object-cover object-center"
-              />
+          <>
+            <div
+              aria-hidden="true"
+              style={{ transform: `translate3d(0, ${heroParallax * 0.5}px, 0)` }}
+              className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-end px-4 transition-transform duration-150 ease-out sm:px-12 lg:w-[56%] lg:pr-16"
+            >
+              <div className="relative h-[370px] w-full max-w-[480px] overflow-hidden rounded-[2rem] border border-[#E2CBB7] bg-[#EAD6C5] shadow-[0_28px_60px_-20px_rgba(58,36,23,0.28)] sm:h-[400px]">
+                <img
+                  src={heroImageSrc}
+                  alt={activeCategory?.name || 'LISHÉ Studio'}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#F4E7DB] via-transparent to-transparent lg:hidden" />
-          </div>
+            {/* Mobile & Tablet Shade Overlay so dark espresso copy reads crisply over the bottle photo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4E7DB]/92 via-[#F4E7DB]/84 to-[#F4E7DB]/76 backdrop-blur-[1px] lg:hidden"
+            />
+          </>
         )}
 
         {/* Left Editorial Typography */}

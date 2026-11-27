@@ -48,6 +48,7 @@ export function HomePage() {
 
   // Clamped parallax offsets for silky smooth GPU motion
   const heroBgShift = Math.min(scrollY * 0.16, 80)
+  const [heroVideoReady, setHeroVideoReady] = useState(false)
   const [videoMissing, setVideoMissing] = useState(false)
   const [campaignMuted, setCampaignMuted] = useState(true)
   const campaignVideoRef = useRef<HTMLVideoElement>(null)
@@ -61,20 +62,37 @@ export function HomePage() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* HERO BANNER — Clean Full-Bleed Video Background + Crisp White Left Copy & Buttons Only */}
-      <section className="relative min-h-[580px] overflow-hidden border-b border-[#DEC6B2] bg-[#2C1A10] lg:min-h-[650px]">
-        {/* Full-Bleed Parallax Hero Video */}
+      {/* HERO BANNER — Clean Full-Bleed Video Background + Crisp Fallback Photo + White Left Copy */}
+      <section className="relative min-h-[580px] overflow-hidden border-b border-[#DEC6B2] bg-[#3A2417] lg:min-h-[650px]">
+        {/* High-craft Studio Fallback Layer visible smoothly while MP4 buffers */}
+        <div
+          aria-hidden="true"
+          style={{ transform: `translate3d(0, ${heroBgShift * 0.24}px, 0) scale(1.04)` }}
+          className="pointer-events-none absolute inset-0"
+        >
+          <img
+            src="/images/real-amber-faceted.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        {/* Full-Bleed Parallax Hero Video fading in seamlessly once ready */}
         <div
           aria-hidden="true"
           style={{ transform: `translate3d(0, ${heroBgShift * 0.28}px, 0) scale(1.06)` }}
-          className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-out"
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out ${
+            heroVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         >
           <video
             autoPlay
             muted
             loop
             playsInline
-            poster="/images/lishe-hero.jpg"
+            preload="auto"
+            onCanPlay={() => setHeroVideoReady(true)}
+            onLoadedData={() => setHeroVideoReady(true)}
             className="h-full w-full object-cover object-center"
           >
             <source src="/videos/lishe-hero.mp4" type="video/mp4" />
@@ -128,17 +146,19 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* BELOW-HERO CATEGORY ICONS BAR — Clean Centered Pillars */}
+      {/* BELOW-HERO CATEGORY ICONS BAR — Clean Responsive Pillars */}
       <section className="border-b border-[#E5D3C2] bg-[#FBF6F1] py-7">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-5 gap-2.5 sm:gap-5">
-            {BANNER_CATEGORIES.map((cat) => {
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5 sm:gap-4">
+            {BANNER_CATEGORIES.map((cat, idx) => {
               const count = products.filter((p) => p.category === cat.slug).length
               return (
                 <Link
                   key={cat.slug}
                   to={`/category/${cat.slug}`}
-                  className="group flex flex-col items-center rounded-2xl border border-[#E5D3C2] bg-[#F6ECE3]/75 px-3 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#B5683C] hover:bg-[#FBF6F1] hover:shadow-md"
+                  className={`group flex flex-col items-center rounded-2xl border border-[#E5D3C2] bg-[#F6ECE3]/75 px-3 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#B5683C] hover:bg-[#FBF6F1] hover:shadow-md ${
+                    idx === BANNER_CATEGORIES.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  }`}
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBF6F1] to-[#EAD3BF] text-[#3A2417] ring-1 ring-[#D7B99F]/60 transition-transform duration-300 group-hover:scale-105 group-hover:text-[#B5683C]">
                     <CategoryLineIcon category={cat.slug} className="h-7 w-7" />
@@ -146,7 +166,7 @@ export function HomePage() {
                   <span className="mt-2 text-xs font-semibold tracking-wide text-[#3A2417]">
                     {cat.label}
                   </span>
-                  <span className="hidden text-[10px] text-[#8A6A52] sm:inline">
+                  <span className="text-[10px] text-[#8A6A52]">
                     {count} {count === 1 ? 'Item' : 'Items'}
                   </span>
                 </Link>

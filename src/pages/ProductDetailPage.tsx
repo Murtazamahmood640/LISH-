@@ -381,28 +381,41 @@ export function ProductDetailPage() {
                 </label>
 
                 {/* Quantity + Uiverse Animated Purchase Buttons */}
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <div className="inline-flex items-center rounded-full border border-[#D8C1AE] bg-[#F5ECE3] px-2 py-1.5">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="flex items-center justify-between gap-3 sm:contents">
+                    <div className="inline-flex items-center rounded-full border border-[#D8C1AE] bg-[#F5ECE3] px-2 py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                        className="rounded-full p-2 text-[#3A2417] hover:bg-[#E7D6C5]"
+                        aria-label="Decrease quantity"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="min-w-8 text-center text-sm font-semibold text-[#3A2417]">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setQuantity((q) => Math.min(activeVariant?.stock || 1, q + 1))
+                        }
+                        className="rounded-full p-2 text-[#3A2417] hover:bg-[#E7D6C5]"
+                        aria-label="Increase quantity"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="rounded-full p-2 text-[#3A2417] hover:bg-[#E7D6C5]"
-                      aria-label="Decrease quantity"
+                      onClick={() => toggleWishlist(product.id)}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D8C1AE] bg-[#F5ECE3] text-[#3A2417] transition-all duration-300 hover:scale-105 hover:border-[#B5683C] sm:order-3"
+                      aria-label="Save to wishlist"
                     >
-                      <Minus className="h-3.5 w-3.5" />
-                    </button>
-                    <span className="min-w-8 text-center text-sm font-semibold text-[#3A2417]">
-                      {quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setQuantity((q) => Math.min(activeVariant?.stock || 1, q + 1))
-                      }
-                      className="rounded-full p-2 text-[#3A2417] hover:bg-[#E7D6C5]"
-                      aria-label="Increase quantity"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Heart
+                        className={`h-5 w-5 ${isWishlisted ? 'fill-[#B5683C] text-[#B5683C]' : ''}`}
+                      />
                     </button>
                   </div>
 
@@ -410,21 +423,10 @@ export function ProductDetailPage() {
                     type="button"
                     disabled={!activeVariant || activeVariant.stock <= 0}
                     onClick={() => activeVariant && addToCart(product, activeVariant, quantity)}
-                    className="btn-lishe-primary flex flex-1 items-center justify-center gap-2.5 rounded-full px-6 py-4 text-xs font-semibold tracking-[0.18em] uppercase disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn-lishe-primary flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 py-4 text-xs font-semibold tracking-[0.16em] uppercase disabled:cursor-not-allowed disabled:opacity-50 sm:order-2 sm:flex-1"
                   >
-                    <ShoppingBag className="h-4 w-4" />
-                    Add to Bag • {formatPrice((activeVariant?.price ?? 0) * quantity)}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleWishlist(product.id)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D8C1AE] bg-[#F5ECE3] text-[#3A2417] transition-all duration-300 hover:scale-105 hover:border-[#B5683C]"
-                    aria-label="Save to wishlist"
-                  >
-                    <Heart
-                      className={`h-5 w-5 ${isWishlisted ? 'fill-[#B5683C] text-[#B5683C]' : ''}`}
-                    />
+                    <ShoppingBag className="h-4 w-4 shrink-0" />
+                    <span>Add to Bag • {formatPrice((activeVariant?.price ?? 0) * quantity)}</span>
                   </button>
                 </div>
 
@@ -845,18 +847,18 @@ export function ProductDetailPage() {
 
       {/* STICKY QUICK-ADD BAR ON SCROLL */}
       {showStickyBar && (
-        <div className="fixed bottom-4 left-1/2 z-30 flex w-[92vw] max-w-2xl -translate-x-1/2 items-center justify-between gap-4 rounded-full border border-[#DEC6B2] bg-[#FBF6F1]/95 px-4 py-2.5 shadow-2xl backdrop-blur-md">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="fixed bottom-3 left-1/2 z-30 flex w-[94vw] max-w-2xl -translate-x-1/2 items-center justify-between gap-3 rounded-full border border-[#DEC6B2] bg-[#FBF6F1]/96 px-3.5 py-2 shadow-2xl backdrop-blur-md">
+          <div className="flex min-w-0 items-center gap-2.5">
             <img
               src={product.image}
               alt={product.name}
               className="h-10 w-9 shrink-0 rounded-full object-cover"
             />
             <div className="min-w-0">
-              <p className="truncate font-display text-lg font-medium text-[#3A2417]">
+              <p className="truncate font-display text-base font-medium text-[#3A2417] sm:text-lg">
                 {product.name}
               </p>
-              <p className="text-[11px] text-[#63422F]">
+              <p className="truncate text-[11px] text-[#63422F]">
                 {activeVariant?.label} • {formatPrice(activeVariant?.price ?? 0)}
               </p>
             </div>
@@ -865,7 +867,7 @@ export function ProductDetailPage() {
             type="button"
             disabled={!activeVariant || activeVariant.stock <= 0}
             onClick={() => activeVariant && addToCart(product, activeVariant, 1)}
-            className="btn-lishe-primary shrink-0 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+            className="btn-lishe-primary shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] uppercase sm:px-5"
           >
             Add to Bag
           </button>
