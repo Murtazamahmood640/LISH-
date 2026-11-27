@@ -40,8 +40,8 @@ export function LisheWordmark({
         src="/images/lishe-logo.png"
         alt="LISHÉ BEAUTY CO."
         className={`object-contain transition-transform duration-300 ${
-          compact ? 'h-11 w-auto sm:h-12' : 'h-24 w-auto sm:h-28'
-        } ${light ? 'brightness-125 contrast-105' : 'drop-shadow-[0_1px_6px_rgba(92,54,32,0.10)]'}`}
+          compact ? 'h-12 w-auto sm:h-14' : 'h-28 w-auto sm:h-32'
+        } ${light ? 'brightness-125 contrast-105' : ''}`}
       />
     </div>
   )
