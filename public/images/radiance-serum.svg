@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="800" height="960">
+  <defs>
+    <linearGradient id="bg-serum" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#F7EDE3" />
+      <stop offset="52%" stop-color="#E9D6C3" />
+      <stop offset="100%" stop-color="#D6BBA3" />
+    </linearGradient>
+    <linearGradient id="gold-serum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A5230" />
+      <stop offset="22%" stop-color="#D59467" />
+      <stop offset="46%" stop-color="#FCE8D5" />
+      <stop offset="72%" stop-color="#C87E4F" />
+      <stop offset="100%" stop-color="#6F3E21" />
+    </linearGradient>
+    <linearGradient id="glassEdge-serum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+      <stop offset="14%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="86%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="pedestal-serum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF4EE" />
+      <stop offset="60%" stop-color="#E5D3C3" />
+      <stop offset="100%" stop-color="#D4BCA8" />
+    </linearGradient>
+    <radialGradient id="halo-serum" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.82" />
+      <stop offset="58%" stop-color="#D28E56" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#D28E56" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sunSlant-serum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softShadow-serum" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="botanicalBlur-serum" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <!-- Rich Warm Editorial Backdrop -->
+  <rect width="800" height="960" fill="url(#bg-serum)" />
+  <circle cx="400" cy="420" r="370" fill="url(#halo-serum)" />
+
+  <!-- Diagonal Sunlit Window Beams -->
+  <polygon points="-80,0 240,0 640,960 280,960" fill="url(#sunSlant-serum)" />
+  <polygon points="340,0 500,0 820,760 660,760" fill="url(#sunSlant-serum)" opacity="0.65" />
+
+  <!-- Architectural Botanical Shadow Silhouette -->
+  <g opacity="0.16" filter="url(#botanicalBlur-serum)" fill="#4B2E1C">
+    <path d="M-40 100 Q190 210 290 500 Q160 390 -40 290 Z" />
+    <path d="M120 -30 Q260 170 350 390 Q220 260 30 70 Z" />
+    <ellipse cx="670" cy="180" rx="170" ry="44" transform="rotate(-28 670 180)" />
+    <ellipse cx="700" cy="295" rx="140" ry="32" transform="rotate(-18 700 295)" />
+  </g>
+
+  
+  <!-- Delicate Botanical Cream Roses & Baby's Breath Sprig -->
+  <g opacity="0.88">
+    <path d="M120 742 C135 660, 165 600, 218 535" stroke="#8C674E" stroke-width="1.6" fill="none" opacity="0.55" />
+    <circle cx="156" cy="602" r="7" fill="#FFF9F3" stroke="#C8A98E" stroke-width="1" />
+    <circle cx="188" cy="564" r="6" fill="#FFF9F3" stroke="#C8A98E" stroke-width="1" />
+    <circle cx="222" cy="534" r="8" fill="#FFF9F3" stroke="#C8A98E" stroke-width="1" />
+    <circle cx="132" cy="645" r="5.5" fill="#FFF9F3" stroke="#C8A98E" stroke-width="1" />
+    <g transform="translate(610, 682)">
+      <circle cx="0" cy="0" r="68" fill="#ECD3C4" />
+      <circle cx="-12" cy="-10" r="50" fill="#F6E5DA" />
+      <circle cx="10" cy="-4" r="34" fill="#DFBCAE" />
+      <path d="M-28 -6 Q0 -40 26 -8 Q10 26 -22 16 Z" fill="#FAF0E8" />
+      <path d="M-12 -2 Q4 -20 18 -2 Q4 14 -12 -2 Z" fill="#D09F8D" />
+    </g>
+  </g>
+
+  <!-- Veined Travertine Plinth -->
+  <path d="M68 742 L732 742 L772 792 L28 792 Z" fill="url(#pedestal-serum)" />
+  <path d="M140 766 Q320 756 540 772 T720 764" stroke="#BFA58E" stroke-width="1.2" opacity="0.45" fill="none" />
+  <rect x="28" y="792" width="744" height="168" fill="#D5BFA9" opacity="0.58" />
+  <line x1="68" y1="742" x2="732" y2="742" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" />
+
+  
+      <ellipse cx="400" cy="758" rx="148" ry="20" fill="#3A2417" opacity="0.24" filter="url(#softShadow-serum)" />
+      <rect x="292" y="388" width="216" height="364" rx="38" fill="#FAF2EA" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="2.5" />
+      <rect x="308" y="418" width="184" height="314" rx="28" fill="#D59258" fill-opacity="0.64" />
+      <rect x="292" y="388" width="216" height="364" rx="38" fill="url(#glassEdge-serum)" />
+      <rect x="352" y="328" width="96" height="60" rx="8" fill="url(#gold-serum)" />
+      <path d="M372 215 Q372 182 400 182 Q428 182 428 215 L436 328 L364 328 Z" fill="#F4E6D9" stroke="#CFA786" stroke-width="1.5" />
+      
+    <rect x="321" y="522" width="158" height="112" rx="4" fill="#FCF7F2" fill-opacity="0.92" stroke="#CFA786" stroke-width="1.3" />
+    <rect x="326" y="527" width="148" height="102" rx="2" fill="none" stroke="#E5CEB9" stroke-width="0.7" />
+    <path d="M400 539 Q401.12 545.88 408 547 Q401.12 548.12 400 555 Q398.88 548.12 392 547 Q398.88 545.88 400 539 Z" fill="#B5683C" />
+    <text x="400" y="582" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="31" letter-spacing="4" fill="#3A2417">LISHÉ</text>
+    <text x="400" y="601" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="3.4" fill="#3A2417" opacity="0.85">BEAUTY CO.</text>
+    <line x1="366" y1="610" x2="434" y2="610" stroke="#B5683C" stroke-width="0.9" />
+    <text x="400" y="623" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="7.5" letter-spacing="2.2" fill="#63422F">RADIANCE SERUM</text>
+  
+    
+</svg>
